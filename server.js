@@ -6,7 +6,9 @@ const { randomUUID, timingSafeEqual } = require("node:crypto");
 const PORT = Number(process.env.PORT || 3000);
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const PUBLIC_DIR = path.join(__dirname, "public");
-const DATA_DIR = path.join(__dirname, "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp","utele-bakery-data")
+  : path.join(__dirname, "data");
 const DATA_FILE = path.join(DATA_DIR, "store.json");
 // ============================================================================
 // DEVELOPER MENU & PHOTO GUIDE:
