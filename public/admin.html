@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fdf8f3">
+  <title>Bakery Dashboard — Utele Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">🥐</span>
+        <span class="brand-text">Utele <span class="brand-sub">BAKERY ADMIN</span></span>
+      </a>
+      <nav aria-label="Dashboard navigation">
+        <a href="/" class="back-link">← Back to shop</a>
+        <button type="button" id="refresh-button" class="refresh-btn">Refresh data ↻</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard container">
+    <div class="dashboard-heading">
+      <div>
+        <p class="eyebrow">BAKERY &amp; PIZZERIA AT A GLANCE</p>
+        <h1>Your <em>dashboard.</em></h1>
+        <p>Live storefront traffic, active menu pricing (KES), and booked customer orders.</p>
+      </div>
+      <span id="last-updated" class="last-updated"></span>
+    </div>
+
+    <p class="dashboard-error" id="dashboard-error" role="status"></p>
+
+    <!-- Key Store Metrics -->
+    <section class="metric-grid" aria-label="Store metrics">
+      <article class="metric-card">
+        <span>Storefront visits</span>
+        <strong id="metric-visits">—</strong>
+        <small>All recorded page visits</small>
+      </article>
+      <article class="metric-card">
+        <span>Product interest</span>
+        <strong id="metric-products">—</strong>
+        <small>Product detail interactions</small>
+      </article>
+      <article class="metric-card">
+        <span>Orders booked</span>
+        <strong id="metric-orders">—</strong>
+        <small>All time</small>
+      </article>
+      <article class="metric-card">
+        <span>Order value</span>
+        <strong id="metric-revenue">—</strong>
+        <small>Total value in KES</small>
+      </article>
+    </section>
+
+    <!-- Traffic Chart & Popular Treats -->
+    <section class="dashboard-grid">
+      <article class="panel traffic-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Traffic over time</h2>
+            <p>Daily visits and product interest · last 14 days</p>
+          </div>
+        </div>
+        <div class="chart" id="traffic-chart" aria-label="Daily traffic chart"></div>
+        <div class="chart-legend">
+          <span><i class="legend-visits"></i>Visits</span>
+          <span><i class="legend-interest"></i>Product interest</span>
+        </div>
+      </article>
+
+      <article class="panel popular-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Popular items</h2>
+            <p>Most-viewed bakes &amp; pizzas</p>
+          </div>
+        </div>
+        <div id="popular-products"></div>
+      </article>
+    </section>
+
+    <!-- Active Storefront Menu & Pricing Overview -->
+    <section class="panel catalog-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Active Storefront Menu</h2>
+          <p>Current bakery and pizza items served on the customer storefront.</p>
+        </div>
+        <span class="currency-pill">Currency: KES</span>
+      </div>
+      <div id="admin-products-list" class="catalog-grid"></div>
+    </section>
+
+    <!-- Customer Orders Table -->
+    <section class="panel orders-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Recent orders</h2>
+          <p>Customer contact details, fulfillment type (Pickup / Kitale Delivery / Sit-In), and schedules.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Order Items &amp; Notes</th>
+              <th>Service &amp; Location</th>
+              <th>Date</th>
+              <th>Total (KES)</th>
+            </tr>
+          </thead>
+          <tbody id="orders-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="privacy-note">Traffic tracking stores aggregate event types and product IDs only. It does not record visitor IP addresses.</p>
+  </main>
+</body>
+</html>

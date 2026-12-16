@@ -1,0 +1,12 @@
+{
+  "name": "utewe-bakery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small online bakery storefront with order booking and a traffic dashboard.",
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
